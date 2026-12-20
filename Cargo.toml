@@ -1,0 +1,25 @@
+[package]
+name = "bide"
+version = "1.0.0"
+edition = "2021"
+description = "BIDE - Batch Integrated Development Environment"
+
+[dependencies]
+eframe = { version = "0.27", default-features = false, features = ["glow", "default_fonts"] }
+rfd = "0.14"
+arboard = "3"
+image = { version = "0.24", default-features = false, features = ["png"] }
+
+[build-dependencies]
+embed-resource = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[[bin]]
+name = "BIDE"
+path = "src/main.rs"
